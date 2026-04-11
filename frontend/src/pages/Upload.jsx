@@ -8,7 +8,7 @@ import {
 import Navbar from '../components/Navbar';
 import './Upload.css';
 
-const API_BASE = import.meta.env.VITE_API_BASE || 'http://localhost:8000';
+import { API_BASE } from '../api.js';
 
 /* ── FileDrop ── */
 function FileDrop({ accept, file, onPick, onClear }) {

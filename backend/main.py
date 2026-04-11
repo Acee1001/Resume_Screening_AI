@@ -19,7 +19,9 @@ app = FastAPI(
     version="1.0.0",
 )
 
-# CORS — wildcard is incompatible with allow_credentials=True (browsers reject it)
+# CORS fix:
+# - allow_credentials=True is INVALID with allow_origins=["*"] — browsers hard-block it
+# - When ALLOWED_ORIGINS is not set, default to wildcard with credentials=False
 _raw_origins = os.getenv("ALLOWED_ORIGINS", "*")
 if _raw_origins.strip() == "*":
     allowed_origins = ["*"]
@@ -32,8 +34,9 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=allowed_origins,
     allow_credentials=allow_credentials,
-    allow_methods=["*"],
+    allow_methods=["GET", "POST", "OPTIONS"],
     allow_headers=["*"],
+    expose_headers=["*"],
 )
 
 _agent = ResumeAnalysisAgent(

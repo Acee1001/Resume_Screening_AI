@@ -5,7 +5,7 @@ import { SendHorizontal, Bot, User, Trash2, ArrowUpRight, AlertCircle } from 'lu
 import Navbar from '../components/Navbar';
 import './Chat.css';
 
-const API_BASE = import.meta.env.VITE_API_BASE || 'http://localhost:8000';
+import { API_BASE } from '../api.js';
 
 const SUGGESTIONS = [
   'What are the candidate\'s key skills?',
